@@ -33,12 +33,7 @@ export default function Home() {
           >
             Gallery
           </a>
-          <a
-            href="/albums"
-            className="rounded-lg border border-slate-600 px-5 py-2 font-medium hover:bg-slate-800"
-          >
-            Albums
-          </a>
+         
         </div>
       </section>
 

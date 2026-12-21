@@ -24,7 +24,7 @@ async function AlbumContent({ params }: { params: Promise<{ id: string }> }) {
   return (
     <main className="min-h-screen bg-slate-950 px-6 py-16 text-white">
       <div className="mx-auto max-w-6xl">
-        <a href="/albums" className="text-sky-400 hover:underline">
+        <a href="/gallery" className="text-sky-400 hover:underline">
           ← All albums
         </a>
         <h1 className="mt-4 text-4xl font-bold">{album.name}</h1>
