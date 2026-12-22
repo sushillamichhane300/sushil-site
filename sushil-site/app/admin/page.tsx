@@ -1,8 +1,8 @@
 "use client";
-import AddProject from "../components/AddProject";
-import Manage from "../components/Manage";
 
 import { useState } from "react";
+import Manage from "../components/Manage";
+import AddProject from "../components/AddProject";
 
 const field =
   "w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2";
@@ -53,18 +53,75 @@ function UploadForm({
   );
 }
 
+const tasks = [
+  {
+    icon: "🙂",
+    title: "Profile photo",
+    view: <UploadForm title="Profile photo" url="/api/profile" name="photo" accept="image/*" />,
+  },
+  {
+    icon: "📷",
+    title: "Upload photos",
+    view: <UploadForm title="Upload photos" url="/api/upload" name="files" accept="image/*" multiple />,
+  },
+  {
+    icon: "🖼️",
+    title: "Manage photos",
+    view: <Manage title="Uploaded photos" url="/api/photos" />,
+  },
+  {
+    icon: "📄",
+    title: "Upload CV",
+    view: <UploadForm title="Upload or replace CV" url="/api/cv" name="cv" accept="application/pdf" />,
+  },
+  {
+    icon: "➕",
+    title: "Add project",
+    view: <AddProject />,
+  },
+  {
+    icon: "🗂️",
+    title: "Manage projects",
+    view: <Manage title="Projects" url="/api/projects" />,
+  },
+  {
+    icon: "✉️",
+    title: "Messages",
+    view: <Manage title="Messages" url="/api/messages" />,
+  },
+];
+
 export default function AdminPage() {
+  const [active, setActive] = useState("");
+  const task = tasks.find((t) => t.title === active);
+
   return (
     <main className="min-h-screen bg-slate-950 px-6 py-16 text-white">
-      <div className="mx-auto max-w-lg">
-        <h1 className="text-3xl font-bold">Admin</h1>
-        <UploadForm title="Upload photos" url="/api/upload" name="files" accept="image/*" multiple />
-        <UploadForm title="Profile photo" url="/api/profile" name="photo" accept="image/*" />
-        <UploadForm title="Upload or replace CV" url="/api/cv" name="cv" accept="application/pdf" />
-        <Manage title="Messages" url="/api/messages" />
-        <Manage title="Uploaded photos" url="/api/photos" />
-        <AddProject />
-        <Manage title="Projects" url="/api/projects" />
+      <div className="mx-auto max-w-3xl">
+        <h1 className="text-3xl font-bold">Admin dashboard</h1>
+
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {tasks.map((t) => (
+            <button
+              key={t.title}
+              onClick={() => setActive(t.title)}
+              className={`rounded-xl border p-4 text-center hover:border-sky-400 ${
+                active === t.title
+                  ? "border-sky-500 bg-slate-800"
+                  : "border-slate-800 bg-slate-900"
+              }`}
+            >
+              <span className="block text-3xl">{t.icon}</span>
+              <span className="mt-2 block text-sm font-medium">{t.title}</span>
+            </button>
+          ))}
+        </div>
+
+        {task ? (
+          <div key={task.title}>{task.view}</div>
+        ) : (
+          <p className="mt-10 text-slate-400">Choose a task above.</p>
+        )}
       </div>
     </main>
   );
