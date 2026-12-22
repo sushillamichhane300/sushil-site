@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Sushil Lamichhane",
-  description: "Computer science teacher, developer and photographer from Pokhara, Nepal.",
+  description: "Computer science lecturer, developer and photographer from Pokhara, Nepal.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -15,7 +15,7 @@ export default function Home() {
           Sushil Lamichhane
         </h1>
         <p className="mt-4 max-w-xl text-lg text-slate-300">
-          Computer science teacher, MERN developer, and photographer.
+          Computer science lecturer, MERN developer, and photographer.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <a
