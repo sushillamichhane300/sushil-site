@@ -59,6 +59,7 @@ export default function AdminPage() {
       <div className="mx-auto max-w-lg">
         <h1 className="text-3xl font-bold">Admin</h1>
         <UploadForm title="Upload photos" url="/api/upload" name="files" accept="image/*" multiple />
+        <UploadForm title="Profile photo" url="/api/profile" name="photo" accept="image/*" />
         <UploadForm title="Upload or replace CV" url="/api/cv" name="cv" accept="application/pdf" />
         <Manage title="Messages" url="/api/messages" />
         <Manage title="Uploaded photos" url="/api/photos" />

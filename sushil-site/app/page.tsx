@@ -1,3 +1,4 @@
+import Avatar from "./components/Avatar";
 import Projects from "./components/Projects";
 import ContactForm from "./components/ContactForm";
 
@@ -6,6 +7,7 @@ export default function Home() {
     <main className="bg-slate-950 text-white">
       {/* Hero */}
       <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+        <Avatar />
         <p className="text-sm uppercase tracking-widest text-sky-400">
           Pokhara, Nepal
         </p>
