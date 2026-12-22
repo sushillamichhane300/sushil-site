@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Manage from "../components/Manage";
 import AddProject from "../components/AddProject";
+import AddVideo from "../components/AddVideo";
 
 const field =
   "w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2";
@@ -54,6 +55,8 @@ function UploadForm({
 }
 
 const tasks = [
+  { icon: "🎬", title: "Add video", view: <AddVideo /> },
+  { icon: "📺", title: "Manage videos", view: <Manage title="Videos" url="/api/videos" /> },
   {
     icon: "🙂",
     title: "Profile photo",
