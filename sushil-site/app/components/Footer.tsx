@@ -1,13 +1,15 @@
+import { FaEnvelope, FaGithub, FaFacebook, FaInstagram, FaYoutube, FaLinkedin, FaTiktok, FaXTwitter } from "react-icons/fa6";
+
 // Paste your links between the quotes
 const links = [
-  { label: "Email", href: "mailto:sushillamichhane300@gmail.com" },
-  { label: "GitHub", href: "https://github.com/sushillamichhane300" },
-  { label: "Facebook", href: "" },
-  { label: "Instagram", href: "" },
-  { label: "YouTube", href: "" },
-  { label: "LinkedIn", href: "" },
-  { label: "TikTok", href: "" },
-  { label: "X", href: "" },
+  { label: "Email", href: "mailto:sushillamichhane300@gmail.com", Icon: FaEnvelope },
+  { label: "GitHub", href: "https://github.com/sushillamichhane300", Icon: FaGithub },
+  { label: "Facebook", href: "", Icon: FaFacebook },
+  { label: "Instagram", href: "", Icon: FaInstagram },
+  { label: "YouTube", href: "", Icon: FaYoutube },
+  { label: "LinkedIn", href: "", Icon: FaLinkedin },
+  { label: "TikTok", href: "", Icon: FaTiktok },
+  { label: "X", href: "", Icon: FaXTwitter },
 ];
 
 export default function Footer() {
@@ -16,9 +18,9 @@ export default function Footer() {
       <div className="flex flex-wrap justify-center gap-6">
         {links
           .filter((l) => l.href)
-          .map((l) => (
-            <a key={l.label} href={l.href} className="hover:text-sky-400">
-              {l.label}
+          .map(({ label, href, Icon }) => (
+            <a key={label} href={href} aria-label={label} title={label} className="hover:text-sky-400">
+              <Icon size={26} />
             </a>
           ))}
       </div>
