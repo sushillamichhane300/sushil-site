@@ -26,6 +26,19 @@ export default async function GalleryPage() {
             </div>
           </a>
 
+          <a
+            href="/gallery/videos"
+            className="group overflow-hidden rounded-xl border border-slate-800 bg-slate-900"
+          >
+            <div className="flex h-56 items-center justify-center bg-gradient-to-br from-rose-600 to-slate-800 text-5xl">
+              🎬
+            </div>
+            <div className="p-4">
+              <h2 className="text-xl font-semibold">Videos</h2>
+              <p className="text-sm text-slate-400">My videography</p>
+            </div>
+          </a>
+
           {albums.map((a) => (
             <a
               key={a.id}
