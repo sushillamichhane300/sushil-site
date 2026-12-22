@@ -27,6 +27,9 @@ export default function Home() {
           >
             About
           </a>
+          <a href="/api/cv" target="_blank" className="inline-block rounded-lg border border-slate-600 px-5 py-2 font-medium hover:bg-slate-800">
+            View CV
+          </a>
           <a
             href="#contact"
             className="rounded-lg border border-slate-600 px-5 py-2 font-medium hover:bg-slate-800"

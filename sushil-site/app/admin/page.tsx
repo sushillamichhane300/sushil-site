@@ -2,54 +2,62 @@
 
 import { useState } from "react";
 
-export default function AdminPage() {
+const field =
+  "w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2";
+
+function UploadForm({
+  title,
+  url,
+  name,
+  accept,
+  multiple,
+}: {
+  title: string;
+  url: string;
+  name: string;
+  accept: string;
+  multiple?: boolean;
+}) {
   const [status, setStatus] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const formData = new FormData(form);
-
     setStatus("Uploading...");
-    const res = await fetch("/api/upload", { method: "POST", body: formData });
-    const data = await res.json();
-
-    if (res.ok) {
-      setStatus(`Done! ${data.uploaded} photo(s) uploaded.`);
-      form.reset();
-    } else {
-      setStatus(data.error || "Something went wrong.");
+    try {
+      const res = await fetch(url, { method: "POST", body: new FormData(form) });
+      const data = await res.json();
+      if (res.ok) {
+        setStatus("Done!");
+        form.reset();
+      } else {
+        setStatus(data.error || "Something went wrong.");
+      }
+    } catch {
+      setStatus("Upload failed.");
     }
   }
 
   return (
+    <form onSubmit={handleSubmit} className="mt-10 space-y-4">
+      <h2 className="text-2xl font-semibold">{title}</h2>
+      <input name="password" type="password" placeholder="Admin password" required className={field} />
+      <input name={name} type="file" accept={accept} multiple={multiple} required className={field} />
+      <button type="submit" className="rounded-lg bg-sky-500 px-5 py-2 font-medium hover:bg-sky-400">
+        Upload
+      </button>
+      {status && <p className="text-slate-300">{status}</p>}
+    </form>
+  );
+}
+
+export default function AdminPage() {
+  return (
     <main className="min-h-screen bg-slate-950 px-6 py-16 text-white">
       <div className="mx-auto max-w-lg">
-        <h1 className="text-3xl font-bold">Upload photos</h1>
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <input
-            name="password"
-            type="password"
-            placeholder="Admin password"
-            required
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2"
-          />
-          <input
-            name="files"
-            type="file"
-            accept="image/*"
-            multiple
-            required
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2"
-          />
-          <button
-            type="submit"
-            className="rounded-lg bg-sky-500 px-5 py-2 font-medium hover:bg-sky-400"
-          >
-            Upload
-          </button>
-          {status && <p className="text-slate-300">{status}</p>}
-        </form>
+        <h1 className="text-3xl font-bold">Admin</h1>
+        <UploadForm title="Upload photos" url="/api/upload" name="files" accept="image/*" multiple />
+        <UploadForm title="Upload or replace CV" url="/api/cv" name="cv" accept="application/pdf" />
       </div>
     </main>
   );

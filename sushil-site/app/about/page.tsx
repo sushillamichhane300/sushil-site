@@ -42,6 +42,10 @@ export default function AboutPage() {
           web applications, and enjoy photography and videography.
         </p>
 
+        <div className="mt-6"><a href="/api/cv" target="_blank" className="inline-block rounded-lg border border-slate-600 px-5 py-2 font-medium hover:bg-slate-800">
+            View CV
+          </a>
+          </div>
         {sections.map((section) => (
           <section key={section.heading} className="mt-10">
             <h2 className="text-2xl font-semibold">{section.heading}</h2>
