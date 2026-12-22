@@ -20,14 +20,14 @@ export default function AddProject() {
       form.reset();
       setStatus("Project added!");
     } else {
-      setStatus(res.status === 401 ? "Wrong password" : "Something went wrong");
+      setStatus(res.status === 401 ? "Please log in" : "Something went wrong");
     }
   }
 
   return (
     <form onSubmit={handleSubmit} className="mt-10 space-y-4">
       <h2 className="text-2xl font-semibold">Add a project</h2>
-      <input name="password" type="password" placeholder="Admin password" required className={field} />
+      
       <input name="title" placeholder="Project title" required className={field} />
       <textarea name="description" placeholder="Short description" rows={3} required className={field} />
       <button type="submit" className="rounded-lg bg-sky-500 px-5 py-2 font-medium hover:bg-sky-400">

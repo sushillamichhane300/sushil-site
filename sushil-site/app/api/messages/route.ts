@@ -1,3 +1,4 @@
+import { isAdmin } from "@/lib/auth";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/mongodb";
@@ -8,8 +9,8 @@ const Model = Message as mongoose.Model<any>;
 export async function POST(request: Request) {
   const { password, deleteId } = await request.json();
 
-  if (!process.env.ADMIN_PASSWORD || password !== process.env.ADMIN_PASSWORD) {
-    return NextResponse.json({ error: "Wrong password" }, { status: 401 });
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Please log in" }, { status: 401 });
   }
 
   await connectDB();

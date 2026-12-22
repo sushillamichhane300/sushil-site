@@ -1,3 +1,4 @@
+import { isAdmin } from "@/lib/auth";
 import { connection, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Project from "@/models/Project";
@@ -46,8 +47,8 @@ export async function GET() {
 export async function POST(request: Request) {
   const { password, deleteId, title, description } = await request.json();
 
-  if (!process.env.ADMIN_PASSWORD || password !== process.env.ADMIN_PASSWORD) {
-    return NextResponse.json({ error: "Wrong password" }, { status: 401 });
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Please log in" }, { status: 401 });
   }
 
   await connectDB();

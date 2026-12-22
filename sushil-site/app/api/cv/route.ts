@@ -1,3 +1,4 @@
+import { isAdmin } from "@/lib/auth";
 import { connection, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Cv from "@/models/Cv";
@@ -23,11 +24,8 @@ export async function GET() {
 export async function POST(request: Request) {
   const formData = await request.formData();
 
-  if (
-    !process.env.ADMIN_PASSWORD ||
-    formData.get("password") !== process.env.ADMIN_PASSWORD
-  ) {
-    return NextResponse.json({ error: "Wrong password" }, { status: 401 });
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Please log in" }, { status: 401 });
   }
 
   const file = formData.get("cv") as File | null;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Manage from "../components/Manage";
 import AddProject from "../components/AddProject";
 
@@ -43,7 +43,7 @@ function UploadForm({
   return (
     <form onSubmit={handleSubmit} className="mt-10 space-y-4">
       <h2 className="text-2xl font-semibold">{title}</h2>
-      <input name="password" type="password" placeholder="Admin password" required className={field} />
+      
       <input name={name} type="file" accept={accept} multiple={multiple} required className={field} />
       <button type="submit" className="rounded-lg bg-sky-500 px-5 py-2 font-medium hover:bg-sky-400">
         Upload
@@ -91,7 +91,7 @@ const tasks = [
   },
 ];
 
-export default function AdminPage() {
+function Dashboard() {
   const [active, setActive] = useState("");
   const task = tasks.find((t) => t.title === active);
 
@@ -123,6 +123,60 @@ export default function AdminPage() {
           <p className="mt-10 text-slate-400">Choose a task above.</p>
         )}
       </div>
+    </main>
+  );
+}
+
+export default function AdminPage() {
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("/api/login")
+      .then((r) => r.json())
+      .then((d) => setLoggedIn(d.loggedIn));
+  }, []);
+
+  async function login(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))),
+    });
+    const data = await res.json().catch(() => ({}));
+    setLoggedIn(res.ok);
+    setError(res.ok ? "" : data.error || "Login failed");
+  }
+
+  async function logout() {
+    await fetch("/api/login", { method: "DELETE" });
+    setLoggedIn(false);
+  }
+
+  if (loggedIn) {
+    return (
+      <div className="bg-slate-950 text-white">
+        <div className="mx-auto max-w-3xl px-6 pt-4 text-right">
+          <button onClick={logout} className="text-red-400 hover:underline">
+            Log out
+          </button>
+        </div>
+        <Dashboard />
+      </div>
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-950 px-6 py-16 text-white">
+      <form onSubmit={login} className="mx-auto max-w-sm space-y-4">
+        <h1 className="text-3xl font-bold">Admin login</h1>
+        <input name="password" type="password" placeholder="Admin password" required className={field} />
+        <button type="submit" className="rounded-lg bg-sky-500 px-5 py-2 font-medium hover:bg-sky-400">
+          Log in
+        </button>
+        {error && <p className="text-red-400">{error}</p>}
+      </form>
     </main>
   );
 }

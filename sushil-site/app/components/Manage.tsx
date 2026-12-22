@@ -23,13 +23,7 @@ export default function Manage({ title, url }: { title: string; url: string }) {
   return (
     <section className="mt-10">
       <h2 className="text-2xl font-semibold">{title}</h2>
-      <input
-        type="password"
-        placeholder="Admin password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        className="mt-4 w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2"
-      />
+      
       <button
         onClick={() => load()}
         className="mt-4 rounded-lg bg-sky-500 px-5 py-2 font-medium hover:bg-sky-400"
