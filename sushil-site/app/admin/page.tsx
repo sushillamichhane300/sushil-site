@@ -1,4 +1,5 @@
 "use client";
+import AddProject from "../components/AddProject";
 import Manage from "../components/Manage";
 
 import { useState } from "react";
@@ -61,6 +62,8 @@ export default function AdminPage() {
         <UploadForm title="Upload or replace CV" url="/api/cv" name="cv" accept="application/pdf" />
         <Manage title="Messages" url="/api/messages" />
         <Manage title="Uploaded photos" url="/api/photos" />
+        <AddProject />
+        <Manage title="Projects" url="/api/projects" />
       </div>
     </main>
   );
