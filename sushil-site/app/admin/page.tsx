@@ -1,4 +1,5 @@
 "use client";
+import Messages from "../components/Messages";
 
 import { useState } from "react";
 
@@ -58,6 +59,7 @@ export default function AdminPage() {
         <h1 className="text-3xl font-bold">Admin</h1>
         <UploadForm title="Upload photos" url="/api/upload" name="files" accept="image/*" multiple />
         <UploadForm title="Upload or replace CV" url="/api/cv" name="cv" accept="application/pdf" />
+        <Messages />
       </div>
     </main>
   );
