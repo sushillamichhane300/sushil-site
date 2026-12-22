@@ -12,7 +12,7 @@ export default function Home() {
           Sushil Lamichhane
         </h1>
         <p className="mt-4 max-w-xl text-lg text-slate-300">
-          Science teacher, MERN developer, and photographer.
+          Computer science teacher, MERN developer, and photographer.
         </p>
         <div className="mt-8 flex gap-4">
           <a
@@ -20,6 +20,12 @@ export default function Home() {
             className="rounded-lg bg-sky-500 px-5 py-2 font-medium hover:bg-sky-400"
           >
             View Projects
+          </a>
+          <a
+            href="/about"
+            className="rounded-lg border border-slate-600 px-5 py-2 font-medium hover:bg-slate-800"
+          >
+            About
           </a>
           <a
             href="#contact"
