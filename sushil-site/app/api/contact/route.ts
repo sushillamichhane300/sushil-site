@@ -2,16 +2,49 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { connectDB } from "@/lib/mongodb";
 import Message from "@/models/Message";
+import ContactAttempt from "@/models/ContactAttempt";
+
+function fail(error: string, status: number) {
+  return NextResponse.json({ error }, { status });
+}
+
+function clean(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 export async function POST(request: Request) {
   try {
-    const { name, email, message } = await request.json();
+    const body = await request.json().catch(() => null);
 
-    if (!name || !email || !message) {
-      return NextResponse.json({ error: "All fields are required" }, { status: 400 });
+    // Hidden field: people never see it, so only bots fill it
+    if (body?.website) {
+      return NextResponse.json({ success: true }, { status: 201 });
+    }
+
+    const name = clean(body?.name);
+    const email = clean(body?.email);
+    const message = clean(body?.message);
+
+    if (!name || !email || !message) return fail("All fields are required.", 400);
+    if (name.length > 100 || email.length > 200 || message.length > 3000) {
+      return fail("Your message is too long.", 400);
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return fail("Please enter a valid email.", 400);
     }
 
     await connectDB();
+
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0] || "local";
+    const attempt = await ContactAttempt.findOneAndUpdate(
+      { ip },
+      { $inc: { count: 1 } },
+      { upsert: true, returnDocument: "after" }
+    );
+    if (attempt.count > 3) {
+      return fail("Too many messages. Please try again in an hour.", 429);
+    }
+
     await Message.create({ name, email, message });
 
     const user = process.env.GMAIL_USER;
@@ -25,7 +58,7 @@ export async function POST(request: Request) {
         await mailer.sendMail({
           from: user,
           to: user,
-          replyTo: String(email),
+          replyTo: email,
           subject: `Website message from ${name}`,
           text: `${name} (${email}) wrote:\n\n${message}`,
         });
@@ -37,6 +70,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+    return fail("Something went wrong. Please try again.", 500);
   }
 }

@@ -21,14 +21,17 @@ export default function ContactForm() {
       setStatus("Thank you! Your message was sent.");
       form.reset();
     } else {
-      setStatus("Sorry, something went wrong. Please try again.");
+      const result = await res.json().catch(() => ({}));
+      setStatus(result.error || "Sorry, something went wrong. Please try again.");
     }
   }
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 max-w-lg space-y-4">
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <input
         name="name"
+        maxLength={100}
         placeholder="Your name"
         required
         className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2"
@@ -36,12 +39,14 @@ export default function ContactForm() {
       <input
         name="email"
         type="email"
+        maxLength={200}
         placeholder="Your email"
         required
         className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2"
       />
       <textarea
         name="message"
+        maxLength={3000}
         placeholder="Your message"
         rows={4}
         required
