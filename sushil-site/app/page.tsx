@@ -1,12 +1,14 @@
 import Avatar from "./components/Avatar";
 import Projects from "./components/Projects";
 import ContactForm from "./components/ContactForm";
+import LatestTeaching from "./components/LatestTeaching";
+import { Suspense } from "react";
 
 export default function Home() {
   return (
     <main className="bg-slate-950 text-white">
       {/* Hero */}
-      <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+      <section className="min-h-[75vh] flex flex-col items-center justify-center bg-gradient-to-b from-slate-900 to-slate-950 px-6 py-16 text-center">
         <Avatar />
         <p className="text-sm uppercase tracking-widest text-sky-400">
           Pokhara, Nepal
@@ -51,7 +53,8 @@ export default function Home() {
 
       {/* Projects */}
       {/* Projects */}
-        <Projects />
+        <Suspense fallback={null}><LatestTeaching /></Suspense>
+      <Projects />
 
       {/* Contact */}
       <section id="contact" className="mx-auto max-w-5xl px-6 py-24">

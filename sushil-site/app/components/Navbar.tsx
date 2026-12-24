@@ -1,3 +1,5 @@
+import ThemeToggle from "./ThemeToggle";
+
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
@@ -13,12 +15,13 @@ export default function Navbar() {
         <a href="/" className="font-bold">
           Sushil Lamichhane
         </a>
-        <div className="flex gap-5 text-sm text-slate-300">
+        <div className="flex flex-wrap items-center gap-5 text-sm text-slate-300">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="hover:text-sky-400">
               {l.label}
             </a>
           ))}
+          <ThemeToggle />
         </div>
       </div>
     </nav>
