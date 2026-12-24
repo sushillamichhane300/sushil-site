@@ -11,8 +11,9 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button type="button" onClick={toggle} className="rounded-lg border border-slate-700 px-3 py-1 hover:text-sky-400">
-      Light / Dark
+    <button type="button" onClick={toggle} aria-label="Change light or dark mode" title="Light or dark mode" className="rounded-full border border-slate-700 px-2 py-1 text-base">
+      <span className="[[data-theme=light]_&]:hidden">☀️</span>
+      <span className="hidden [[data-theme=light]_&]:inline">🌙</span>
     </button>
   );
 }
