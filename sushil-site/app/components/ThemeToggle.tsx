@@ -1,12 +1,30 @@
 "use client";
 
+import { useEffect } from "react";
+
+const query = "(prefers-color-scheme: light)";
+const systemTheme = () => (matchMedia(query).matches ? "light" : "dark");
+
 export default function ThemeToggle() {
+  useEffect(() => {
+    const media = matchMedia(query);
+    function follow() {
+      try {
+        if (localStorage.getItem("theme")) return;
+      } catch {}
+      document.documentElement.dataset.theme = systemTheme();
+    }
+    media.addEventListener("change", follow);
+    return () => media.removeEventListener("change", follow);
+  }, []);
+
   function toggle() {
     const root = document.documentElement;
     const next = root.dataset.theme === "light" ? "dark" : "light";
     root.dataset.theme = next;
     try {
-      localStorage.setItem("theme", next);
+      if (next === systemTheme()) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
     } catch {}
   }
 
