@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Manage from "../components/Manage";
 import AddProject from "../components/AddProject";
+import TeachingAdmin from "../components/TeachingAdmin";
 import AddVideo from "../components/AddVideo";
 
 const field =
@@ -55,6 +56,7 @@ function UploadForm({
 }
 
 const tasks = [
+  { icon: "📚", title: "Teaching", view: <TeachingAdmin /> },
   { icon: "🎬", title: "Add video", view: <AddVideo /> },
   { icon: "📺", title: "Manage videos", view: <Manage title="Videos" url="/api/videos" /> },
   {
