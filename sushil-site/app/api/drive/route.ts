@@ -1,34 +1,8 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
+import { API, google, token } from "@/lib/googleDrive";
 
-const API = "https://www.googleapis.com/drive/v3/files";
 const FOLDER = "Site Uploads";
-
-async function token() {
-  const res = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    body: new URLSearchParams({
-      client_id: process.env.GOOGLE_CLIENT_ID || "",
-      client_secret: process.env.GOOGLE_CLIENT_SECRET || "",
-      refresh_token: process.env.GOOGLE_REFRESH_TOKEN || "",
-      grant_type: "refresh_token",
-    }),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error("Google sign-in failed: " + data.error);
-  return data.access_token as string;
-}
-
-async function google(url: string, auth: string, body?: object) {
-  const res = await fetch(url, {
-    method: body ? "POST" : "GET",
-    headers: { Authorization: auth, "Content-Type": "application/json" },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error?.message || "Google Drive error");
-  return data;
-}
 
 async function folderId(auth: string) {
   const q = `name='${FOLDER}' and mimeType='application/vnd.google-apps.folder' and trashed=false`;
@@ -69,7 +43,6 @@ export async function POST(request: Request) {
     }
 
     const id = encodeURIComponent(input.id);
-    await google(`${API}/${id}/permissions`, auth, { role: "reader", type: "anyone" });
     const file = await google(`${API}/${id}?fields=webViewLink`, auth);
     return NextResponse.json({ link: file.webViewLink });
   } catch (error: any) {

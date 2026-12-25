@@ -3,6 +3,7 @@ import { connection, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { connectDB } from "@/lib/mongodb";
 import Teaching from "@/models/Teaching";
+import { share } from "@/lib/googleDrive";
 
 const limits = {
   title: 150,
@@ -55,6 +56,15 @@ export async function POST(request: Request) {
     return fail("The link must start with https://", 400);
   }
   data.status = input.status === "published" ? "published" : "draft";
+
+  if (data.status === "published" && data.link) {
+    try {
+      await share(String(data.link));
+    } catch (error) {
+      console.error(error);
+      return fail("Could not share the Drive file, so nothing was saved. Try again.", 502);
+    }
+  }
 
   const old = id ? await Teaching.findById(id) : null;
   if (data.status === "published" && !old?.publishedAt) {

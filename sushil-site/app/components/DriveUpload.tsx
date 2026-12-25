@@ -38,7 +38,7 @@ export default function DriveUpload({ onDone }: { onDone: (link: string) => void
 
   return (
     <label className="block rounded-lg border border-dashed border-slate-600 p-4 text-sm text-slate-300">
-      Upload a file to Drive (anyone with its link can open it)
+      Upload a file to Drive (private until you publish the post)
       <input type="file" onChange={upload} className="mt-2 block w-full" />
       <span className="mt-2 block">{status}</span>
     </label>
