@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -32,6 +33,27 @@ async function Post({ params }: { params: Promise<{ id: string }> }) {
       )}
     </article>
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  await connection();
+  const { id } = await params;
+  if (!mongoose.isValidObjectId(id)) return {};
+  await connectDB();
+  const p: any = await Teaching.findOne({ _id: id, status: "published" }).lean();
+  if (!p) return {};
+  const about = [p.type, p.course, p.subject].filter(Boolean).join(", ");
+  return {
+    title: `${p.title} | Sushil Lamichhane`,
+    description: (p.body || about).replace(/\s+/g, " ").trim().slice(0, 155),
+    alternates: {
+      canonical: `https://www.sushillamichhane03.com.np/teaching/${id}`,
+    },
+  };
 }
 
 export default function PostPage({ params }: { params: Promise<{ id: string }> }) {
