@@ -163,6 +163,7 @@ export default function AdminPage() {
     return (
       <div className="bg-slate-950 text-white">
         <div className="mx-auto max-w-3xl px-6 pt-4 text-right">
+          <a href="/api/backup" className="mr-4 text-sky-400 hover:underline">Download backup</a>
           <button onClick={logout} className="text-red-400 hover:underline">
             Log out
           </button>
