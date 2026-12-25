@@ -10,7 +10,7 @@ const limits = {
   type: 60,
   course: 60,
   subject: 100,
-  body: 10000,
+  body: 100000,
   link: 1000,
   dueDate: 10,
 };

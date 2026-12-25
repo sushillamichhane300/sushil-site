@@ -22,7 +22,7 @@ export default async function LatestTeaching() {
       <ul className="mt-6 divide-y divide-slate-800 border-y border-slate-800">
         {posts.map((p) => (
           <li key={String(p._id)}>
-            <a href="/teaching" className="block py-4 hover:text-sky-400">
+            <a href={`/teaching/${p._id}`} className="block py-4 hover:text-sky-400">
               <span className="block text-lg font-semibold">{p.title}</span>
               <span className="block text-sm text-slate-400">
                 {[p.type, p.course, p.subject].filter(Boolean).join(", ")}

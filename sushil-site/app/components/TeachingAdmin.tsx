@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import DriveUpload from "./DriveUpload";
+import TextUpload from "./TextUpload";
 
 const field = "w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2";
 
@@ -94,7 +95,8 @@ export default function TeachingAdmin() {
         <input placeholder="Type (choose or write a new one)" required maxLength={60} list="types" className={field} {...set("type")} />
         <input placeholder="Class or course (Class 11, BCA 3rd sem)" maxLength={60} list="courses" className={field} {...set("course")} />
         <input placeholder="Subject" maxLength={100} list="subjects" className={field} {...set("subject")} />
-        <textarea placeholder="Description or instructions" rows={5} maxLength={10000} className={field} {...set("body")} />
+        <TextUpload onText={(body) => setForm((f) => ({ ...f, body }))} />
+        <textarea placeholder="Text shown on the page (type or paste)" rows={10} maxLength={100000} className={field} {...set("body")} />
         <DriveUpload onDone={(link) => setForm((f) => ({ ...f, link }))} />
         <input placeholder="File link (https://...)" type="url" maxLength={1000} className={field} {...set("link")} />
         <label className="block text-sm text-slate-400">

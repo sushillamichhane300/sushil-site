@@ -55,12 +55,17 @@ export default function TeachingList({ posts }: { posts: Post[] }) {
             <p className="text-sm text-sky-400">
               {[p.type, p.course, p.subject].filter(Boolean).join(" · ")}
             </p>
-            <h2 className="mt-1 text-xl font-semibold">{p.title}</h2>
+            <h2 className="mt-1 text-xl font-semibold">
+              <a href={`/teaching/${p.id}`} className="hover:text-sky-400">{p.title}</a>
+            </h2>
             <p className="text-sm text-slate-400">
               {p.date}
               {p.dueDate && ` · Due ${p.dueDate}`}
             </p>
-            {p.body && <p className="mt-3 whitespace-pre-wrap break-words text-slate-300">{p.body}</p>}
+            {p.body && <p className="mt-3 line-clamp-3 whitespace-pre-wrap break-words text-slate-300">{p.body}</p>}
+            {p.body && (
+              <a href={`/teaching/${p.id}`} className="mt-2 mr-4 inline-block text-sky-400 hover:underline">Read full text</a>
+            )}
             {p.link && (
               <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-lg bg-sky-500 px-4 py-2 font-medium hover:bg-sky-400">
                 Open file
