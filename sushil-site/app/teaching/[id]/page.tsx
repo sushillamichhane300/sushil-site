@@ -21,7 +21,7 @@ async function Post({ params }: { params: Promise<{ id: string }> }) {
       <h1 className="mt-1 text-3xl font-bold">{p.title}</h1>
       {p.dueDate && <p className="mt-1 text-slate-400">Due {p.dueDate}</p>}
       {p.body && (
-        <div className="mt-6 whitespace-pre-wrap break-words leading-relaxed text-slate-300">
+        <div className="select-none mt-6 whitespace-pre-wrap break-words leading-relaxed text-slate-300">
           {p.body}
         </div>
       )}

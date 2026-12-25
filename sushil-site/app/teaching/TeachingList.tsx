@@ -62,7 +62,7 @@ export default function TeachingList({ posts }: { posts: Post[] }) {
               {p.date}
               {p.dueDate && ` · Due ${p.dueDate}`}
             </p>
-            {p.body && <p className="mt-3 line-clamp-3 whitespace-pre-wrap break-words text-slate-300">{p.body}</p>}
+            {p.body && <p className="select-none mt-3 line-clamp-3 whitespace-pre-wrap break-words text-slate-300">{p.body}</p>}
             {p.body && (
               <a href={`/teaching/${p.id}`} className="mt-2 mr-4 inline-block text-sky-400 hover:underline">Read full text</a>
             )}
