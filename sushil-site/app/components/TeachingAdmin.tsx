@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import DriveUpload from "./DriveUpload";
 
 const field = "w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2";
 
@@ -94,6 +95,7 @@ export default function TeachingAdmin() {
         <input placeholder="Class or course (Class 11, BCA 3rd sem)" maxLength={60} list="courses" className={field} {...set("course")} />
         <input placeholder="Subject" maxLength={100} list="subjects" className={field} {...set("subject")} />
         <textarea placeholder="Description or instructions" rows={5} maxLength={10000} className={field} {...set("body")} />
+        <DriveUpload onDone={(link) => setForm((f) => ({ ...f, link }))} />
         <input placeholder="File link (https://...)" type="url" maxLength={1000} className={field} {...set("link")} />
         <label className="block text-sm text-slate-400">
           Due date (optional)
